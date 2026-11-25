@@ -1,0 +1,141 @@
+:root {
+  --bg: #f4f1ea;
+  --surface: #ffffff;
+  --surface-2: #ebe6da;
+  --border: #d4ccba;
+  --text: #221e18;
+  --muted: #6e6555;
+  --accent: #6a4cf0;
+  --accent-text: #ffffff;
+  --good: #1f8a4c;
+  --bad: #c0392b;
+  --gold: #b7860b;
+  --diamond: #1f9fc4;
+  --slot: #e5dfd0;
+  --slot-ring: #cfc6b2;
+  --shadow: 0 1px 3px rgba(40, 30, 10, 0.18);
+
+  --t-wildkin: #3f9b4b;
+  --t-ironclad: #5d7894;
+  --t-restless: #8a59c2;
+  --t-emberkin: #e0692a;
+  --t-corsair: #2b8fb0;
+  --t-arcanist: #c2477d;
+  --t-neutral: #9a8a6a;
+
+  --radius: 10px;
+  --radius-sm: 6px;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) {
+    --bg: #16131f;
+    --surface: #221d30;
+    --surface-2: #2b2540;
+    --border: #3d3558;
+    --text: #ece8f6;
+    --muted: #a49cbc;
+    --accent: #8b6dff;
+    --accent-text: #ffffff;
+    --good: #45c27a;
+    --bad: #ef6a5a;
+    --gold: #f2c14e;
+    --diamond: #7fe3ff;
+    --slot: #1d1829;
+    --slot-ring: #352d4d;
+    --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+  }
+}
+
+:root[data-theme='dark'] {
+  --bg: #16131f;
+  --surface: #221d30;
+  --surface-2: #2b2540;
+  --border: #3d3558;
+  --text: #ece8f6;
+  --muted: #a49cbc;
+  --accent: #8b6dff;
+  --accent-text: #ffffff;
+  --good: #45c27a;
+  --bad: #ef6a5a;
+  --gold: #f2c14e;
+  --diamond: #7fe3ff;
+  --slot: #1d1829;
+  --slot-ring: #352d4d;
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  font-size: 15px;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius-sm);
+  padding: 0.45rem 0.8rem;
+  line-height: 1.2;
+}
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+button.primary {
+  background: var(--accent);
+  color: var(--accent-text);
+  border-color: var(--accent);
+  font-weight: 600;
+}
+button.ghost {
+  background: transparent;
+}
+button.danger {
+  color: var(--bad);
+}
+
+.muted {
+  color: var(--muted);
+}
+.good {
+  color: var(--good);
+}
+.bad {
+  color: var(--bad);
+}
+.gold {
+  color: var(--gold);
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* honour the OS "reduce motion" setting: no entrance/attack animations, instant transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+  }
+}

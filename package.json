@@ -1,0 +1,30 @@
+{
+  "name": "binder-gauntlet",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "tools/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "demo": "tsx tools/balance/src/demo.ts",
+    "balance": "tsx tools/balance/src/balance.ts",
+    "balance:tune": "tsx tools/balance/src/tune.ts",
+    "cards:audit": "tsx tools/balance/src/audit.ts",
+    "ghosts:build": "tsx tools/balance/src/ghosts.ts",
+    "bench": "tsx tools/balance/src/bench.ts",
+    "dev": "npm run dev --workspace apps/web",
+    "build": "npm run build --workspace apps/web",
+    "preview": "npm run preview --workspace apps/web"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^3.0.5"
+  }
+}

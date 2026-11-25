@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- full-bleed background; the 3x3 page sits inside the maskable safe zone (centre 80% circle) -->
+  <rect width="64" height="64" fill="#16131f"/>
+  <g transform="translate(32 32) scale(0.62) translate(-32 -32)">
+    <g fill="#7c5cff">
+      <rect x="10" y="10" width="13" height="13" rx="2"/>
+      <rect x="25.5" y="10" width="13" height="13" rx="2"/>
+      <rect x="41" y="10" width="13" height="13" rx="2"/>
+    </g>
+    <g fill="#3d3366">
+      <rect x="10" y="25.5" width="13" height="13" rx="2"/>
+      <rect x="25.5" y="25.5" width="13" height="13" rx="2"/>
+      <rect x="41" y="25.5" width="13" height="13" rx="2"/>
+      <rect x="10" y="41" width="13" height="13" rx="2"/>
+      <rect x="25.5" y="41" width="13" height="13" rx="2"/>
+      <rect x="41" y="41" width="13" height="13" rx="2"/>
+    </g>
+  </g>
+</svg>
