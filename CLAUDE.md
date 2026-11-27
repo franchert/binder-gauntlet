@@ -11,7 +11,7 @@ Full design: `docs/design.md` (rules, rating system, balance system, phases).
 | `npm test` | vitest (engine rules, shop, run loop, rating) |
 | `npm run typecheck` | tsc / vue-tsc across all workspaces |
 | `npm run dev` | web app on http://localhost:5181 |
-| `npm run build` | production build of `apps/web` (also generates `dist/sw.js`) |
+| `npm run build` | **bumps the patch version** in every workspace package.json + package-lock (`scripts/bump-version.mjs`), then the production build of `apps/web` (also generates `dist/sw.js`). Never use as a check; `npm run build --workspace apps/web` builds without bumping |
 | `npm run preview` | serve the production build on http://localhost:4181 — the only way to test the PWA / offline (no service worker in dev); for a free port: `npx vite preview --port 4193` in `apps/web` |
 | `npm run demo -- --seed 42 --policy committed-wildkin --vs value` | headless bot run, board per turn |
 | `npm run cards:audit` | static cost-budget sanity check (±30%), exits 1 on outliers |

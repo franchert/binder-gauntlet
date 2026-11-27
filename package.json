@@ -18,7 +18,7 @@
     "ghosts:build": "tsx tools/balance/src/ghosts.ts",
     "bench": "tsx tools/balance/src/bench.ts",
     "dev": "npm run dev --workspace apps/web",
-    "build": "npm run build --workspace apps/web",
+    "build": "node scripts/bump-version.mjs && npm run build --workspace apps/web",
     "preview": "npm run preview --workspace apps/web"
   },
   "devDependencies": {
