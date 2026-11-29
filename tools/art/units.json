@@ -1,0 +1,548 @@
+[
+ {
+  "id": "wk-cub",
+  "name": "Cub",
+  "tier": "1 token",
+  "prompt": "A tiny fluffy wildcat-wolf cub with oversized paws and big curious eyes, tumbling on a mossy forest floor. Green and earthy brown palette, soft forest light."
+ },
+ {
+  "id": "wk-den-mother",
+  "name": "Burrow Rat",
+  "tier": "1",
+  "prompt": "A scrappy brown rat standing up at the mouth of a root-tangled burrow, chest puffed out protectively, a single fluffy cub peeking from the tunnel behind it. Green and earthy brown palette."
+ },
+ {
+  "id": "wk-burrow-rat",
+  "name": "Den Mother",
+  "tier": "1",
+  "prompt": "A small, gentle mother fox curled in a leafy den around two sleeping fluffy cubs, watching alertly over them. Green and earthy brown palette, warm dappled light."
+ },
+ {
+  "id": "wk-howler",
+  "name": "Howler",
+  "tier": "2",
+  "prompt": "A gaunt grey wolf throwing its head back to howl at a pale moon, breath steaming in the cold air, faint green glow in its eyes. Green forest-night palette."
+ },
+ {
+  "id": "wk-warren-keeper",
+  "name": "Den Matron",
+  "tier": "2",
+  "prompt": "A stout matronly badger in a woven-grass shawl, standing firm, with two fluffy cubs clinging to her back. Green and earthy brown palette."
+ },
+ {
+  "id": "wk-pack-alpha",
+  "name": "Pack Alpha",
+  "tier": "3",
+  "prompt": "A huge scarred alpha wolf standing on a mossy boulder, mid-snarl as it rallies its pack, two wolf silhouettes flanking it in the mist. Green palette, strong rim light."
+ },
+ {
+  "id": "wk-wolf",
+  "name": "Wolf",
+  "tier": "3 token",
+  "prompt": "A lean grey-green forest wolf mid-stride, hackles raised and teeth bared, ferns brushing its legs. Green and earthy brown palette."
+ },
+ {
+  "id": "wk-den-matron",
+  "name": "Warren Keeper",
+  "tier": "3",
+  "prompt": "An old hare with a lantern and a gnarled walking stick guarding a warren entrance, a wolf's glowing eyes visible in the dark tunnel behind. Green palette, warm lantern light."
+ },
+ {
+  "id": "wk-elder-stag",
+  "name": "Elder Stag",
+  "tier": "4",
+  "prompt": "An ancient white-muzzled stag with enormous moss-hung antlers, glowing green runes carved into the antlers, standing serene in a misty glade. Green palette, sacred light."
+ },
+ {
+  "id": "wk-brood-queen",
+  "name": "Brood Queen",
+  "tier": "4",
+  "prompt": "A great she-wolf lying regally at a den mouth, with two half-grown wolves at her flanks ready to spring. Green and earthy brown palette."
+ },
+ {
+  "id": "wk-stalker",
+  "name": "Stalker",
+  "tier": "4",
+  "prompt": "A sleek dark-green panther crouched low in tall grass, eyes locked on prey, its claws trailing a pale ghostly-white glow. Green palette, tense moonlit mood."
+ },
+ {
+  "id": "wk-thunder-bison",
+  "name": "Thunder Bison",
+  "tier": "5",
+  "prompt": "A massive shaggy bison charging head-down, wide sweeping horns crackling with lightning, storm clouds and kicked-up dust around it. Green and stormy grey palette."
+ },
+ {
+  "id": "wk-great-mother",
+  "name": "Great Mother",
+  "tier": "5",
+  "prompt": "A towering mythic she-wolf the size of a hill, wildflowers and moss growing in her fur, ghostly green spirit-wolves stepping out of the mist at her feet. Green palette, epic scale."
+ },
+ {
+  "id": "wk-bear",
+  "name": "Cave Bear",
+  "tier": "6 token",
+  "prompt": "A massive shaggy cave bear rearing on its hind legs and roaring, moss in its fur, a dark stone cave mouth behind it. Green and earthy brown palette, epic scale."
+ },
+ {
+  "id": "wk-behemoth",
+  "name": "Primal Behemoth",
+  "tier": "6",
+  "prompt": "A colossal primeval beast, part mammoth and part bear, with ancient trees growing on its back and boulders for knuckles, towering over a forest canopy. Green palette, legendary scale and dramatic light."
+ },
+ {
+  "id": "wk-wild-heart",
+  "name": "Wild Heart",
+  "tier": "6",
+  "prompt": "A radiant forest spirit in the shape of a great elk woven from living vines and branches, a glowing green heart pulsing in its chest, light spreading into the forest around it. Green palette, legendary glow."
+ },
+ {
+  "id": "ic-rivet-guard",
+  "name": "Rivet Guard",
+  "tier": "1",
+  "prompt": "A stocky little clockwork soldier planting a riveted tower shield in front of itself, a puff of steam venting from its back. Steel blue palette with brass trim."
+ },
+ {
+  "id": "ic-tinkerer",
+  "name": "Tinkerer",
+  "tier": "1",
+  "prompt": "A small goggled mechanic with a bulging toolbelt, tightening a bolt on a little robot arm with a big wrench, sparks flying. Steel blue palette with brass trim, workshop glow."
+ },
+ {
+  "id": "ic-bulwark",
+  "name": "Bulwark",
+  "tier": "2",
+  "prompt": "A squat armored automaton almost hidden behind a huge round shield, a glowing blue ward rune etched in the shield's center. Steel blue palette with brass rivets."
+ },
+ {
+  "id": "ic-forge-hand",
+  "name": "Forge Hand",
+  "tier": "2",
+  "prompt": "A soot-stained blacksmith apprentice in a leather apron, hammering a glowing orange armor plate on an anvil, sparks spraying. Steel blue palette, warm forge light."
+ },
+ {
+  "id": "ic-sentinel",
+  "name": "Iron Sentinel",
+  "tier": "3",
+  "prompt": "A tall dented iron construct gripping a halberd, scratches and dents across its plating, its eye slits glowing hotter and brighter as if angered by each blow. Steel blue palette."
+ },
+ {
+  "id": "ic-plating-smith",
+  "name": "Plating Smith",
+  "tier": "3",
+  "prompt": "A burly bearded smith fitting a plate glowing with a blue ward rune onto a construct's shoulder, tongs in one hand and a hammer in the other. Steel blue palette with brass and forge light."
+ },
+ {
+  "id": "ic-siege-golem",
+  "name": "Siege Golem",
+  "tier": "4",
+  "prompt": "A hulking steel golem with battering-ram fists, surrounded by a faint shimmering blue ward bubble. Steel blue palette, heavy and imposing."
+ },
+ {
+  "id": "ic-foreman",
+  "name": "Foreman",
+  "tier": "4",
+  "prompt": "A mustached foreman in a brass-lamp hard hat, unrolling a blueprint with one hand and pointing commandingly with the other, small constructs working behind him. Steel blue palette."
+ },
+ {
+  "id": "ic-thornplate",
+  "name": "Thornplate",
+  "tier": "4",
+  "prompt": "An armored construct covered in jagged spikes and barbed plates, a sword blade glancing off its spikes in a burst of sparks. Steel blue palette, menacing."
+ },
+ {
+  "id": "ic-aegis-engine",
+  "name": "Aegis Engine",
+  "tier": "5",
+  "prompt": "A walking fortress war machine with rotating shield plates orbiting a large glowing blue ward core, steam venting from its joints. Steel blue palette, dramatic light."
+ },
+ {
+  "id": "ic-titan-assembler",
+  "name": "Titan Assembler",
+  "tier": "5",
+  "prompt": "A towering multi-armed crane construct assembling smaller robots from parts on a workbench, welding sparks flying from its many hands. Steel blue palette with brass and forge glow."
+ },
+ {
+  "id": "ic-bastion-prime",
+  "name": "Bastion Prime",
+  "tier": "6",
+  "prompt": "A colossal guardian construct the size of a castle wall, tower shields for arms, glowing blue ward runes along its body, tattered banners hanging from its shoulders. Steel blue palette, legendary scale."
+ },
+ {
+  "id": "ic-overseer",
+  "name": "Overseer",
+  "tier": "6",
+  "prompt": "A towering command automaton with a single great glowing lens for an eye, projecting a line of blue ward light across a row of smaller constructs at its feet. Steel blue palette, legendary scale and dramatic light."
+ },
+ {
+  "id": "rs-grave-rat",
+  "name": "Grave Rat",
+  "tier": "1",
+  "prompt": "A skeletal rat with glowing violet eyes scurrying over a cracked tombstone, a faint ghostly outline of its living body trailing behind it. Violet and bone palette, graveyard mist."
+ },
+ {
+  "id": "rs-bone-pile",
+  "name": "Bone Pile",
+  "tier": "1",
+  "prompt": "A small heap of mismatched bones starting to pull itself together, a cracked skull on top with two violet eye-lights flickering on. Violet and bone palette."
+ },
+ {
+  "id": "rs-ghoul",
+  "name": "Ghoul",
+  "tier": "2",
+  "prompt": "A hunched grey-skinned ghoul crawling out of a freshly opened grave, long claws gripping the dirt. Violet and bone palette, misty graveyard night."
+ },
+ {
+  "id": "rs-mourning-wraith",
+  "name": "Mourning Wraith",
+  "tier": "2",
+  "prompt": "A weeping spectral woman in tattered floating veils, tears of violet light running down her face, her lower body fading into mist. Violet palette, sorrowful glow."
+ },
+ {
+  "id": "rs-crypt-keeper",
+  "name": "Crypt Keeper",
+  "tier": "3",
+  "prompt": "An ancient gaunt caretaker in a hooded cloak, holding a ring of iron keys and a lantern before a crypt door carved with skulls. Violet and bone palette, dim lantern light."
+ },
+ {
+  "id": "rs-lich-acolyte",
+  "name": "Lich Acolyte",
+  "tier": "3",
+  "prompt": "A hooded young skeleton mage holding a cracked bone staff, small violet bolts forming around its fingertips as it casts from a distance. Violet and bone palette."
+ },
+ {
+  "id": "rs-death-knight",
+  "name": "Death Knight",
+  "tier": "4",
+  "prompt": "A skeletal knight in blackened plate armor, a notched greatsword planted point-down, violet flame burning inside its visor. Violet and bone palette, grim."
+ },
+ {
+  "id": "rs-soul-collector",
+  "name": "Soul Collector",
+  "tier": "4",
+  "prompt": "A tall robed figure holding up a lantern full of swirling captured souls, its face hidden in shadow. Violet palette, eerie lantern glow."
+ },
+ {
+  "id": "rs-blight-wisp",
+  "name": "Blight Wisp",
+  "tier": "4",
+  "prompt": "An erratic will-o'-the-wisp of sickly green and violet light dripping poison, leaving a jagged, unpredictable trail through a dead marsh. Violet and toxic green palette."
+ },
+ {
+  "id": "rs-bone-dragon",
+  "name": "Bone Dragon",
+  "tier": "5",
+  "prompt": "A skeletal dragon with tattered membrane wings, violet fire blazing inside its ribcage as if about to burst into flying bone shards. Violet and bone palette, dramatic light."
+ },
+ {
+  "id": "rs-necromancer",
+  "name": "Necromancer",
+  "tier": "5",
+  "prompt": "A tall gaunt sorcerer in dark robes with a grimoire floating open beside him, raising skeletal hands out of the ground with violet magic. Violet and bone palette, dramatic light."
+ },
+ {
+  "id": "rs-eternal-king",
+  "name": "Eternal King",
+  "tier": "6",
+  "prompt": "A crowned lich-king on a throne of bones, cloak of shadow, violet phoenix-like flames rising around him as if he cannot die. Violet and bone palette, legendary scale."
+ },
+ {
+  "id": "rs-harvester",
+  "name": "Soul Harvester",
+  "tier": "6",
+  "prompt": "A giant hooded reaper swinging a massive scythe, streams of ghostly souls being pulled into the glowing blade. Violet palette, legendary scale and dramatic light."
+ },
+ {
+  "id": "em-ember-mote",
+  "name": "Ember Mote",
+  "tier": "1",
+  "prompt": "A tiny floating ember spirit, a small flickering coal with bright curious eyes, glowing softly as if gathering heat. Orange and charcoal palette, warm glow."
+ },
+ {
+  "id": "em-cinder-imp",
+  "name": "Cinder Imp",
+  "tier": "1",
+  "prompt": "A mischievous little fire imp with a wide grin, tossing a spark from hand to hand, smoke curling from its horns. Orange and charcoal palette."
+ },
+ {
+  "id": "em-flame-dancer",
+  "name": "Flame Dancer",
+  "tier": "2",
+  "prompt": "A graceful dancer made of living fire, mid-spin, ribbons of flame trailing from her arms. Orange and gold palette, embers swirling."
+ },
+ {
+  "id": "em-heat-sink",
+  "name": "Heat Sink",
+  "tier": "2",
+  "prompt": "A squat stone brazier creature with glowing vents along its sides, rippling heat waves spreading outward to either side. Orange and charcoal palette."
+ },
+ {
+  "id": "em-lava-golem",
+  "name": "Lava Golem",
+  "tier": "3",
+  "prompt": "A lumpy golem of cooled black rock with bright molten lava seams glowing between its plates. Orange and obsidian palette."
+ },
+ {
+  "id": "em-firebrand",
+  "name": "Firebrand",
+  "tier": "3",
+  "prompt": "A fiery warrior with flame for hair holding a blazing sword-torch high to rally allies, embers showering around. Orange and gold palette, heroic pose."
+ },
+ {
+  "id": "em-inferno-djinn",
+  "name": "Inferno Djinn",
+  "tier": "4",
+  "prompt": "A muscular djinn of fire with a smoky flame tail rising from a brass oil lamp, arms crossed confidently. Orange and gold palette."
+ },
+ {
+  "id": "em-blaze-wyrm",
+  "name": "Blaze Wyrm",
+  "tier": "4",
+  "prompt": "A serpentine fire dragon coiled in the air, spitting two fireballs toward the viewer. Orange and obsidian palette, bright flame light."
+ },
+ {
+  "id": "em-ashbringer",
+  "name": "Ashbringer",
+  "tier": "4",
+  "prompt": "A grim armored figure of charred ash and glowing cracks wielding a burning greatsword, flakes of ash drifting around him. Orange and charcoal palette, smoldering mood."
+ },
+ {
+  "id": "em-sunfire",
+  "name": "Sunfire Elemental",
+  "tier": "5",
+  "prompt": "A radiant elemental shaped like a small sun with a humanoid core, a corona of golden-white flame flaring around it. Orange and golden-white palette, blinding light."
+ },
+ {
+  "id": "em-ember-lord",
+  "name": "Ember Lord",
+  "tier": "5",
+  "prompt": "A regal fire elemental with a crown of flames seated on an obsidian throne, one hand raised as smaller fire spirits gather. Orange and obsidian palette, dramatic light."
+ },
+ {
+  "id": "em-living-volcano",
+  "name": "Living Volcano",
+  "tier": "6",
+  "prompt": "A towering mountain-sized elemental with a crater for a head, erupting and raining lava down around it. Orange and obsidian palette, legendary scale."
+ },
+ {
+  "id": "em-heart-of-flame",
+  "name": "Heart of Flame",
+  "tier": "6",
+  "prompt": "A gigantic burning heart-shaped core floating inside a cracked obsidian cage, pulsing waves of fire outward to its sides. Orange and obsidian palette, legendary glow."
+ },
+ {
+  "id": "cs-deckhand",
+  "name": "Deckhand",
+  "tier": "1",
+  "prompt": "A scrawny young sailor with a mop and bucket and a gold coin tucked behind one ear, grinning. Sea teal palette with weathered wood and gold accents."
+ },
+ {
+  "id": "cs-lookout",
+  "name": "Lookout",
+  "tier": "1",
+  "prompt": "A wiry sailor perched in a crow's nest, peering through a brass spyglass, wind whipping his bandana. Sea teal palette, bright sky."
+ },
+ {
+  "id": "cs-cutthroat",
+  "name": "Cutthroat",
+  "tier": "2",
+  "prompt": "A lean pirate with an eyepatch and bandana lunging forward with a curved dagger. Sea teal palette with weathered leather, dynamic motion."
+ },
+ {
+  "id": "cs-quartermaster",
+  "name": "Quartermaster",
+  "tier": "2",
+  "prompt": "A portly pirate with spectacles and a ledger, counting coins out of a fat purse onto a barrel top. Sea teal palette with gold coins, lantern light."
+ },
+ {
+  "id": "cs-bosun",
+  "name": "First Mate",
+  "tier": "3",
+  "prompt": "A burly first mate with a cutlass on his hip and a bosun's whistle, shouting orders across the deck. Sea teal palette with weathered wood."
+ },
+ {
+  "id": "cs-powder-monkey",
+  "name": "Powder Monkey",
+  "tier": "3",
+  "prompt": "A cheeky monkey in a tiny pirate vest hugging a gunpowder keg with a lit, sparking fuse. Sea teal palette with gold accents, playful mood."
+ },
+ {
+  "id": "cs-smuggler",
+  "name": "Smuggler",
+  "tier": "4",
+  "prompt": "A hooded smuggler in a sea cave prying open a hidden crate of glittering contraband, lantern on the ground. Sea teal palette with gold glints, shadowy mood."
+ },
+ {
+  "id": "cs-buccaneer",
+  "name": "Buccaneer",
+  "tier": "4",
+  "prompt": "A swashbuckling pirate leaping off a rope with a cutlass in one hand and a smoking flintlock in the other. Sea teal palette with gold accents, dynamic action."
+ },
+ {
+  "id": "cs-sapper",
+  "name": "Sapper",
+  "tier": "4",
+  "prompt": "A sooty pirate demolitions expert slipping through a breach in a stone wall, carrying a round black bomb with a lit fuse. Sea teal palette, sneaky mood."
+ },
+ {
+  "id": "cs-dread-captain",
+  "name": "Dread Captain",
+  "tier": "5",
+  "prompt": "A sinister captain in a tricorn hat and long ghostly-teal coat, standing at a ship's wheel in thick fog, eyes glowing faintly. Sea teal palette, eerie dramatic light."
+ },
+ {
+  "id": "cs-reaver",
+  "name": "Reaver",
+  "tier": "5",
+  "prompt": "A massive pirate raider swinging two boarding axes in a wide arc as he leaps onto an enemy deck, sea spray flying. Sea teal palette, dramatic action."
+ },
+ {
+  "id": "cs-pirate-king",
+  "name": "Pirate King",
+  "tier": "6",
+  "prompt": "A flamboyant king of pirates wearing a gold crown over his tricorn, a jeweled cutlass raised high, a gold-trimmed coat flaring behind him. Sea teal and gold palette, legendary scale."
+ },
+ {
+  "id": "cs-hoard-wyrm",
+  "name": "Hoard Wyrm",
+  "tier": "6",
+  "prompt": "A great sea dragon coiled around a sunken treasure hoard, gold coins and jewels cascading from its scales. Sea teal and gold palette, underwater light rays, legendary scale."
+ },
+ {
+  "id": "ar-apprentice",
+  "name": "Apprentice",
+  "tier": "1",
+  "prompt": "A young student mage in oversized robes, a thick book under one arm, holding up a wand with a tiny spark at its tip. Rose magenta palette with soft arcane glow."
+ },
+ {
+  "id": "ar-spark-adept",
+  "name": "Spark Adept",
+  "tier": "1",
+  "prompt": "A cocky teenage boy mage with short spiky hair and no hood, wearing a short sleeveless tunic and fingerless gloves, flicking a single crackling white-pink electric spark from one fingertip, small rune sigils flickering on his bracer. Rose magenta palette, electric highlights."
+ },
+ {
+  "id": "ar-hexer",
+  "name": "Hexer",
+  "tier": "2",
+  "prompt": "A sly witch casting a glowing curse sigil from a crooked wand, a small smirk under her pointed hat. Rose magenta palette, shadowy arcane light."
+ },
+ {
+  "id": "ar-runescribe",
+  "name": "Runescribe",
+  "tier": "2",
+  "prompt": "A scholar with a quill inscribing glowing runes onto scrolls that float in the air around him. Rose magenta palette, warm study light."
+ },
+ {
+  "id": "ar-pyromancer",
+  "name": "Pyromancer",
+  "tier": "3",
+  "prompt": "A broad-shouldered bald battle mage with a braided beard and scorched leather war-robes, lunging forward and hurling two large blazing fireballs of magenta and orange flame, one from each hand, long flame trails and embers. Rose magenta palette with fiery orange highlights."
+ },
+ {
+  "id": "ar-arcane-warden",
+  "name": "Arcane Warden",
+  "tier": "3",
+  "prompt": "An armored battle-mage holding a large rune-etched shield that projects glowing barrier domes to either side. Rose magenta palette, protective glow."
+ },
+ {
+  "id": "ar-archmage",
+  "name": "Archmage",
+  "tier": "4",
+  "prompt": "An elderly bearded archmage with a crystal-topped staff, robes embroidered with constellations, a focused bolt of energy forming at the crystal. Rose magenta palette."
+ },
+ {
+  "id": "ar-lorekeeper",
+  "name": "Lorekeeper",
+  "tier": "4",
+  "prompt": "A serene librarian-mage surrounded by floating open tomes, pages glowing and turning by themselves. Rose magenta palette, soft golden-pink light."
+ },
+ {
+  "id": "ar-dispeller",
+  "name": "Dispeller",
+  "tier": "4",
+  "prompt": "A stern mage with outstretched hands unraveling a glowing blue shield rune, the rune cracking apart into fragments. Rose magenta palette with a blue rune for contrast."
+ },
+ {
+  "id": "ar-storm-weaver",
+  "name": "Storm Weaver",
+  "tier": "5",
+  "prompt": "A sorceress weaving lightning between her hands, storm clouds above her raining bolts down in every direction. Rose magenta and storm violet palette, dramatic light."
+ },
+ {
+  "id": "ar-spellblade",
+  "name": "Spellblade",
+  "tier": "5",
+  "prompt": "A duelist holding a rune-etched sword in each hand, both blades trailing arcs of arcane light mid-strike. Rose magenta palette, dynamic action."
+ },
+ {
+  "id": "ar-grand-magus",
+  "name": "Grand Magus",
+  "tier": "6",
+  "prompt": "An ancient magus levitating above a glowing magic circle, several spell orbs orbiting him, robes and beard drifting upward. Rose magenta palette, legendary scale and glow."
+ },
+ {
+  "id": "ar-ley-titan",
+  "name": "Ley Titan",
+  "tier": "6",
+  "prompt": "A giant stone colossus carved with glowing ley-line runes, standing guard with arms spread over a small group of mages. Rose magenta palette, legendary scale."
+ },
+ {
+  "id": "nt-militia",
+  "name": "Militia",
+  "tier": "1",
+  "prompt": "A farmer-turned-soldier in a padded jerkin gripping a pitchfork, determined expression. Parchment khaki palette with plain wood and iron."
+ },
+ {
+  "id": "nt-squire",
+  "name": "Squire",
+  "tier": "1",
+  "prompt": "A young squire peeking over an oversized shield that glows faintly with a protective light. Parchment khaki palette with plain steel."
+ },
+ {
+  "id": "nt-spearman",
+  "name": "Spearman",
+  "tier": "2",
+  "prompt": "A soldier in a dented helmet lunging forward with a long spear, the point thrust toward the viewer. Parchment khaki palette, dynamic motion."
+ },
+ {
+  "id": "nt-archer",
+  "name": "Archer",
+  "tier": "2",
+  "prompt": "A hooded archer drawing a longbow to full draw, arrow aimed past the viewer. Parchment khaki palette with forest-green cloak."
+ },
+ {
+  "id": "nt-shield-knight",
+  "name": "Shield Knight",
+  "tier": "3",
+  "prompt": "A knight in plain plate armor braced behind a large kite shield, sword held low. Parchment khaki palette with polished steel."
+ },
+ {
+  "id": "nt-duelist",
+  "name": "Duelist",
+  "tier": "3",
+  "prompt": "An elegant fencer with a rapier and parrying dagger, mid-flourish, cape swirling. Parchment khaki palette with a splash of crimson."
+ },
+ {
+  "id": "nt-assassin",
+  "name": "Venom Assassin",
+  "tier": "4",
+  "prompt": "A masked assassin crouched to spring, holding two daggers dripping green venom. Parchment khaki palette with toxic green accents, shadowy mood."
+ },
+ {
+  "id": "nt-ballista",
+  "name": "Ballista",
+  "tier": "4",
+  "prompt": "A large wooden siege ballista loaded with a heavy iron-tipped bolt, a crew member cranking the winch. Parchment khaki palette with dark wood and iron."
+ },
+ {
+  "id": "nt-warlord",
+  "name": "Warlord",
+  "tier": "5",
+  "prompt": "A grizzled warlord in fur and battered plate, swinging a huge two-handed axe in a wide arc. Parchment khaki palette, dramatic light."
+ },
+ {
+  "id": "nt-storm-caller",
+  "name": "Storm Caller",
+  "tier": "6",
+  "prompt": "A weathered shaman on a cliff raising a staff to the sky, calling a lightning bolt down from churning storm clouds. Parchment khaki and storm grey palette, legendary scale and dramatic light."
+ }
+]

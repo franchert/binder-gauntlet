@@ -6,7 +6,8 @@ import { computed, ref } from 'vue'
 import type { TurnLog } from '@/stores/game'
 import { signed } from '@/lib/ui'
 
-const props = defineProps<{ turns: TurnLog[] }>()
+/** ranked = false (unranked run) hides the per-turn rating change, which is always 0 */
+const props = withDefaults(defineProps<{ turns: TurnLog[]; ranked?: boolean }>(), { ranked: true })
 
 const W = 340
 const H = 200
@@ -108,13 +109,13 @@ const outcomeMark = (o: TurnLog['outcome']) => (o === 'win' ? 'W' : o === 'loss'
         <div class="tip-title">Turn {{ hovered.turn }} · {{ hovered.outcome }}</div>
         <div><i class="sw s1" />You {{ hovered.boardOffset === null ? 'rating…' : signed(hovered.boardOffset) }}</div>
         <div><i class="sw s2" />Opp {{ signed(hovered.opponentOffset) }}</div>
-        <div class="muted">Rating {{ signed(hovered.ratingDelta) }}</div>
+        <div v-if="ranked" class="muted">Rating {{ signed(hovered.ratingDelta) }}</div>
       </div>
     </div>
 
     <table v-else class="table tabular">
       <thead>
-        <tr><th>Turn</th><th>Result</th><th>You vs par</th><th>Opp vs par</th><th>Rating</th></tr>
+        <tr><th>Turn</th><th>Result</th><th>You vs par</th><th>Opp vs par</th><th v-if="ranked">Rating</th></tr>
       </thead>
       <tbody>
         <tr v-for="t in turns" :key="t.turn">
@@ -122,7 +123,7 @@ const outcomeMark = (o: TurnLog['outcome']) => (o === 'win' ? 'W' : o === 'loss'
           <td>{{ t.outcome }}</td>
           <td>{{ t.boardOffset === null ? '—' : signed(t.boardOffset) }}</td>
           <td>{{ signed(t.opponentOffset) }}</td>
-          <td>{{ signed(t.ratingDelta) }}</td>
+          <td v-if="ranked">{{ signed(t.ratingDelta) }}</td>
         </tr>
       </tbody>
     </table>

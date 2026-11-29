@@ -171,6 +171,16 @@ Neutral units fill every shop tier. Each tribe has about 3 units per tier across
   - The change in your rating
 - **Positive run:** you finished above the offset your opponents were drawn at.
 
+### Unranked runs (added 2026-11-29)
+- From the home screen you can start an **unranked run** at a difficulty you pick: one of the rank tiers (Bronze to Mythic).
+- The run's scale is fixed at that rank for all 20 turns: `rankScale(rank)` is the middle of the rank's displayed band.
+  - Bronze and Mythic have open ends, so they sit one band width (150) inside their edge: Bronze 1325, Silver 1475, Gold 1625, Platinum 1775, Diamond 1925, Mythic 2075.
+  - Opponents are picked exactly as in ranked play (`Par_t + scale + ramp(t)`), only with that scale.
+- **The Player Rating never moves** in an unranked run. Battles store no `ratingDelta`, and `bestPr` is untouched.
+- Your boards are still rated and added to the local ghost pool, because Board Rating doesn't depend on PR.
+- `RunState.unranked = { rank }` marks the run, and the history entry copies it. The field is optional, so runs saved before this feature still load as ranked and no schema bump was needed.
+- Only one run can be active at a time, ranked or unranked.
+
 ---
 
 ## 4. Architecture (volleyball-manager monorepo pattern)
@@ -528,7 +538,7 @@ A turn-1 matchup table (every buyable Tier 1 unit vs every other, one unit per s
 | Lookout (payoff) | 1/1 → **1/2** | 8% → 15% | 38% → 67% |
 
 - Tempo units now span 48–75% on turn 1 (was 38–94%) and 43–61% on turn 2 (was 38–83%).
-- Burrow Rat (1/1, On Death: 2 Cubs) is the turn-1 leader at 75%, and 61% on turn 2. At 0/1 it fell to 38% and pushed Grave Rat to 71%, so it stays.
+- Den Mother (1/1, On Death: 2 Cubs) is the turn-1 leader at 75%, and 61% on turn 2. At 0/1 it fell to 38% and pushed Grave Rat to 71%, so it stays.
 - Lookout tops turn 2 (67%) because the leftover-gold reroll grows it. That is its payoff arriving early.
 - Rejected: Apprentice 1/3 (still 90% on turn 1). Apprentice 1/2 with Militia unchanged made Militia and Ember Mote 85% and unbeaten.
 

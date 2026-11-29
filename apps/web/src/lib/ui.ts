@@ -6,7 +6,7 @@ export const KEYWORD_GLYPH: Record<Keyword, string> = {
   ward: '◈',
   ranged: '➶',
   cleave: '⇹',
-  pierce: '➹',
+  pierce: '🎯',
   venom: '☠',
   twinStrike: '⚔',
   rebirth: '↺',
@@ -18,6 +18,9 @@ export const KEYWORD_GLYPH: Record<Keyword, string> = {
 }
 
 export const tribeColor = (tribe: string) => `var(--t-${tribe})`
+
+/** unit portrait (public/art/units/<card id>.png, 128×128 pixel art); relative so it works under any base path */
+export const unitArt = (cardId: string) => `${import.meta.env.BASE_URL}art/units/${cardId}.png`
 
 export interface UnitView {
   key: string

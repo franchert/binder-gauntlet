@@ -6,12 +6,14 @@ export const WILDKIN: CardDef[] = [
   { id: 'wk-wolf', name: 'Wolf', tribe: 'wildkin', tier: 3, attack: 3, health: 3, token: true },
   { id: 'wk-bear', name: 'Cave Bear', tribe: 'wildkin', tier: 6, attack: 6, health: 6, token: true },
 
+  // Display names were swapped after release (Den Mother ↔ Burrow Rat, Den Matron ↔ Warren Keeper);
+  // ids stay as-is because saved runs and ghosts.json are keyed by them.
   {
-    id: 'wk-den-mother', name: 'Den Mother', tribe: 'wildkin', tier: 1, attack: 1, health: 2,
+    id: 'wk-den-mother', name: 'Burrow Rat', tribe: 'wildkin', tier: 1, attack: 1, health: 2,
     abilities: [{ trigger: 'onDeath', effect: { kind: 'summon', cardId: 'wk-cub', count: 1 } }],
   },
   {
-    id: 'wk-burrow-rat', name: 'Burrow Rat', tribe: 'wildkin', tier: 1, attack: 1, health: 1,
+    id: 'wk-burrow-rat', name: 'Den Mother', tribe: 'wildkin', tier: 1, attack: 1, health: 1,
     abilities: [{ trigger: 'onDeath', effect: { kind: 'summon', cardId: 'wk-cub', count: 2 } }],
   },
   {
@@ -19,7 +21,7 @@ export const WILDKIN: CardDef[] = [
     abilities: [{ trigger: 'onAllyDeath', ifTribe: 'wildkin', effect: { kind: 'buff', attack: 1, health: 1 } }],
   },
   {
-    id: 'wk-warren-keeper', name: 'Warren Keeper', tribe: 'wildkin', tier: 2, attack: 2, health: 2,
+    id: 'wk-warren-keeper', name: 'Den Matron', tribe: 'wildkin', tier: 2, attack: 2, health: 2,
     abilities: [{ trigger: 'onDeath', effect: { kind: 'summon', cardId: 'wk-cub', count: 2 } }],
   },
   {
@@ -27,7 +29,7 @@ export const WILDKIN: CardDef[] = [
     abilities: [{ trigger: 'onPlay', target: { kind: 'adjacent', tribe: 'wildkin' }, effect: { kind: 'buff', attack: 2, health: 2 } }],
   },
   {
-    id: 'wk-den-matron', name: 'Den Matron', tribe: 'wildkin', tier: 3, attack: 2, health: 3,
+    id: 'wk-den-matron', name: 'Warren Keeper', tribe: 'wildkin', tier: 3, attack: 2, health: 3,
     abilities: [{ trigger: 'onDeath', effect: { kind: 'summon', cardId: 'wk-wolf', count: 1 } }],
   },
   {

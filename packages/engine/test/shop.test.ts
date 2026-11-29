@@ -13,6 +13,7 @@ import {
   makeUnit,
   play,
   playBotRun,
+  rankScale,
   reroll,
   RUN_LIVES,
   RUN_TURNS,
@@ -196,6 +197,15 @@ describe('triples', () => {
 
 describe('run loop', () => {
   const ghost = (board: Ghost['board']): Ghost => ({ id: 'g', turn: 1, board, rating: 1000, source: 'bot', contentVersion: 'test' })
+
+  it('a ranked run keeps the given scale; an unranked run uses its rank scale', () => {
+    const ranked = createRun(content, 'm', 37)
+    expect(ranked.scale).toBe(37)
+    expect(ranked.unranked).toBeUndefined()
+    const unranked = createRun(content, 'm', 37, undefined, { unranked: 'Gold' })
+    expect(unranked.scale).toBe(rankScale('Gold'))
+    expect(unranked.unranked).toEqual({ rank: 'Gold' })
+  })
 
   it('loses a life on loss and ends at 0 lives', () => {
     const run = createRun(content, 'r', 0)

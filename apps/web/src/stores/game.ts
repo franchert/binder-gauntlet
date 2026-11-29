@@ -33,6 +33,7 @@ import {
   type BattleResult,
   type Board,
   type Ghost,
+  type RankName,
   type RatingModel,
   type RunState,
   type ShopState,
@@ -59,6 +60,8 @@ export interface RunHistoryEntry {
   endedAt: string
   contentVersion: string
   scale: number
+  /** set for an unranked run: played at this rank's fixed scale, rating untouched */
+  unranked?: { rank: RankName }
   wins: number
   losses: number
   draws: number
@@ -109,6 +112,8 @@ export const useGame = defineStore('game', {
     message: null as string | null,
     /** pending board ratings (turn numbers) */
     rating: [] as number[],
+    /** `${seed}:${turn}` once the unspent-gold warning was dismissed: not shown again that turn */
+    goldWarned: null as string | null,
   }),
 
   getters: {
@@ -155,9 +160,11 @@ export const useGame = defineStore('game', {
 
     // ---------- run lifecycle ----------
 
-    startRun() {
+    /** Ranked run at your rating, or (with `unrankedAt`) an unranked run at that rank's fixed scale. */
+    startRun(unrankedAt?: RankName) {
       const seed = `${Date.now().toString(36)}-${Math.floor(Math.random() * 1e9).toString(36)}`
-      this.run = createRun(CONTENT, seed, Math.round(this.profile.pr))
+      const mode = unrankedAt ? { unranked: unrankedAt } : {}
+      this.run = createRun(CONTENT, seed, Math.round(this.profile.pr), undefined, mode)
       this.battle = null
       this.screen = 'run'
       this.persist()
@@ -236,10 +243,13 @@ export const useGame = defineStore('game', {
       const par = parFor(model, turn)
       const oppOffset = pick.ghost.rating - par
       const { result, record } = fight(run, CONTENT, pick.ghost, oppOffset)
-      const delta = ratingDelta(this.profile.pr, oppOffset, battleScore(record.outcome, record.margin, turn))
-      record.ratingDelta = delta
-      this.profile.pr += delta
-      this.profile.bestPr = Math.max(this.profile.bestPr, this.profile.pr)
+      // unranked runs never move the player rating
+      if (!run.unranked) {
+        const delta = ratingDelta(this.profile.pr, oppOffset, battleScore(record.outcome, record.margin, turn))
+        record.ratingDelta = delta
+        this.profile.pr += delta
+        this.profile.bestPr = Math.max(this.profile.bestPr, this.profile.pr)
+      }
       this.battle = { result: markRaw(result), record, opponent: markRaw(pick.ghost), myBoard, par }
       this.persist()
       void this.rateMyBoard(run, record, myBoard, turn)
@@ -325,6 +335,7 @@ function summarize(run: RunState, prAfter: number, m: RatingModel, endedAt = new
     endedAt,
     contentVersion: run.contentVersion,
     scale: run.scale,
+    ...(run.unranked ? { unranked: { rank: run.unranked.rank } } : {}),
     wins: s.wins,
     losses: s.losses,
     draws: s.draws,

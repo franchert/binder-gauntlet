@@ -138,9 +138,24 @@ const hoverCell = computed(() => {
 const overSell = computed(() => !!dragSrc.value && dragSrc.value.kind !== 'offer' && dd.target.value.zone === 'shop')
 const overHand = computed(() => dragSrc.value?.kind === 'offer' && dd.target.value.zone === 'hand')
 
+// Fighting with gold left and an unfrozen shop throws that gold away: warn once per turn
+const goldWarning = ref(false)
+const warnKey = computed(() => `${game.run!.seed}:${shop.value.turn}`)
+
 function fight() {
+  if (shop.value.gold > 0 && !shop.value.frozen && game.goldWarned !== warnKey.value && !shop.value.discover.length) {
+    sel.value = null
+    goldWarning.value = true
+    return
+  }
   sel.value = null
   game.startBattle()
+}
+
+function dismissGoldWarning(fightNow: boolean) {
+  game.goldWarned = warnKey.value
+  goldWarning.value = false
+  if (fightNow) fight()
 }
 
 // the card-inspection popover sits next to the tapped card; board selections anchor to the static
@@ -273,12 +288,32 @@ const hint = computed(() => {
         <h3>{{ shop.discoverKind?.[0] === 'diamond' ? 'Diamond!' : 'Gilded!' }} Choose a card</h3>
         <div class="choices">
           <div v-for="(id, i) in shop.discover[0]" :key="id + i" class="choice">
-            <div class="mini big"><UnitCard :card-id="id" printed /></div>
             <CardDetail :card-id="id" />
             <button class="primary" :disabled="handCount >= 7" @click="game.discover(i)">Take</button>
           </div>
         </div>
         <p v-if="handCount >= 7" class="bad small">Your hand is full — sell a hand card first.</p>
+      </div>
+    </div>
+
+    <div
+      v-if="goldWarning"
+      class="modal"
+      role="alertdialog"
+      aria-labelledby="gold-warn-title"
+      @click.self="dismissGoldWarning(false)"
+      @keydown.esc="dismissGoldWarning(false)"
+    >
+      <div class="modal-card warn">
+        <h3 id="gold-warn-title">Unspent gold</h3>
+        <p>
+          You still have <b class="gold tabular">● {{ shop.gold }}</b> and the shop isn't frozen. Gold doesn't carry over
+          to the next turn.
+        </p>
+        <div class="warn-actions">
+          <button autofocus @click="dismissGoldWarning(false)">Keep shopping</button>
+          <button class="primary" @click="dismissGoldWarning(true)">Fight anyway ⚔</button>
+        </div>
       </div>
     </div>
   </div>
@@ -367,11 +402,6 @@ const hint = computed(() => {
   cursor: pointer;
   border-radius: var(--radius-sm);
 }
-.mini.big {
-  flex-basis: 84px;
-  width: 84px;
-  height: 108px;
-}
 .mini {
   user-select: none;
   -webkit-user-select: none;
@@ -458,8 +488,11 @@ const hint = computed(() => {
 }
 .pop-hint {
   margin: 0;
-  padding: 0 0.7rem 0.45rem calc(0.7rem + 4px);
+  padding: 0.35rem 0.6rem;
   font-size: 0.8rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
 }
 .small {
   font-size: 0.8rem;
@@ -491,13 +524,26 @@ const hint = computed(() => {
   gap: 10px;
 }
 .choice {
-  display: grid;
-  grid-template-columns: 84px 1fr;
-  gap: 8px;
-  align-items: start;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.choice :deep(.detail) {
+  min-height: 0; /* three stacked cards: size to their text */
 }
 .choice button {
-  grid-column: 2;
-  justify-self: start;
+  align-self: flex-end;
+}
+.modal-card.warn {
+  width: min(340px, 100%);
+}
+.warn p {
+  margin: 0 0 14px;
+  line-height: 1.4;
+}
+.warn-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
 }
 </style>

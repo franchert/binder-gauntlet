@@ -9,6 +9,8 @@ import {
   fitRatings,
   pickOpponent,
   rankFor,
+  rankScale,
+  RANKS,
   ratingDelta,
   solveRating,
   winProb,
@@ -118,5 +120,23 @@ describe('serialization', () => {
     expect(back[4]).toMatchObject({ cardId: 'z', gilded: true, diamond: true })
     expect(back[8]).toMatchObject({ cardId: 'y', keywords: [], gilded: false })
     expect(back[1]).toBeNull()
+  })
+})
+
+describe('rankScale (unranked difficulty)', () => {
+  it('lands inside its own rank band and rises with rank', () => {
+    let prev = -Infinity
+    for (const r of RANKS) {
+      const scale = rankScale(r.name)
+      expect(rankFor(scale).name).toBe(r.name)
+      expect(scale).toBeGreaterThan(prev)
+      prev = scale
+    }
+  })
+
+  it('is the band middle for bounded ranks', () => {
+    expect(displayRating(rankScale('Gold'))).toBe(1625)
+    expect(displayRating(rankScale('Bronze'))).toBe(1325)
+    expect(displayRating(rankScale('Mythic'))).toBe(2075)
   })
 })

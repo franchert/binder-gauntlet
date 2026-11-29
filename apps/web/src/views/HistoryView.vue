@@ -22,7 +22,8 @@ const game = useGame()
           <td>{{ new Date(r.endedAt).toLocaleDateString() }}</td>
           <td>{{ r.wins }}-{{ r.losses }}{{ r.draws ? `-${r.draws}` : '' }}</td>
           <td>{{ r.performance === null ? '—' : signed(r.performance) }}</td>
-          <td>
+          <td v-if="r.unranked" class="muted">{{ r.unranked.rank }} · unranked</td>
+          <td v-else>
             {{ displayRating(r.ratingAfter) }}
             <span :class="r.ratingDelta >= 0 ? 'good' : 'bad'">({{ signed(r.ratingDelta) }})</span>
           </td>

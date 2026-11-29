@@ -50,8 +50,12 @@ function place() {
   else if (side === 'below' && roomBelow < h && roomAbove > roomBelow) side = 'above'
   const left = Math.max(lo, Math.min(hi - w, centre - w / 2))
   const top = side === 'below' ? a.bottom - c.top + GAP : a.top - c.top - GAP - h
+  // the arrow takes the colour of the card's frame (its tribe border)
+  const first = pop.firstElementChild
+  edge.value = first instanceof HTMLElement ? getComputedStyle(first).borderTopColor : null
   pos.value = { left, top, arrow: Math.max(14, Math.min(w - 14, centre - left)), side }
 }
+const edge = ref<string | null>(null)
 
 let frame = 0
 function schedule() {
@@ -100,7 +104,11 @@ onBeforeUnmount(() => {
     ref="el"
     class="popover"
     :class="pos?.side"
-    :style="pos ? { left: pos.left + 'px', top: pos.top + 'px', '--arrow': pos.arrow + 'px' } : { visibility: 'hidden' }"
+    :style="
+      pos
+        ? { left: pos.left + 'px', top: pos.top + 'px', '--arrow': pos.arrow + 'px', '--edge': edge ?? 'var(--border)' }
+        : { visibility: 'hidden' }
+    "
     role="dialog"
     aria-label="Card details"
   >
@@ -117,37 +125,36 @@ onBeforeUnmount(() => {
   width: min(300px, 100%);
   z-index: 10;
   pointer-events: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius-sm);
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
   animation: pop-in 0.12s ease-out;
 }
-.popover :deep(.detail) {
-  border-top: 0;
-  border-right: 0;
-  border-bottom: 0;
+/* the slotted card (CardDetail) is the bubble itself; it just gets a deeper shadow */
+.popover > :deep(*) {
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
 }
-/* arrow: a rotated square on the edge facing the card */
+.popover > :deep(.detail.gilded) {
+  box-shadow: 0 0 0 2px var(--gold), 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+.popover > :deep(.detail.diamond) {
+  box-shadow: 0 0 0 2px var(--diamond), 0 6px 18px rgba(0, 0, 0, 0.3);
+}
+/* arrow: a rotated square on the edge facing the card, in the card frame's colour */
 .popover::before {
   content: '';
   position: absolute;
   left: calc(var(--arrow, 50%) - 6px);
-  width: 10px;
-  height: 10px;
-  background: var(--surface);
-  border: 1px solid var(--border);
+  width: 12px;
+  height: 12px;
+  background: var(--edge, var(--border));
   transform: rotate(45deg);
 }
 .popover.below::before {
-  top: -6px;
-  border-right: 0;
-  border-bottom: 0;
+  top: -5px;
 }
 .popover.above::before {
-  bottom: -6px;
-  border-left: 0;
-  border-top: 0;
+  bottom: -5px;
 }
 .close {
   position: absolute;

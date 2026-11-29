@@ -184,6 +184,8 @@ const popAnchor = computed(() => {
   return `.binder${u.side === 1 ? '.mirrored' : ':not(.mirrored)'} .slot[data-cell="${u.cell}"]`
 })
 const popPrefer = computed(() => (selectedUnit.value?.side === 1 ? 'above' : 'below'))
+// marks the tapped unit's slot on its page (also reveals its name on the small card)
+const selectedCell = (side: 0 | 1) => (selectedUnit.value?.side === side ? selectedUnit.value.cell : null)
 
 function onCell(side: 0 | 1, cell: number) {
   const u = [...units.values()].find((x) => x.side === side && x.cell === cell)
@@ -205,9 +207,9 @@ function onCell(side: 0 | 1, cell: number) {
 
     <!-- both pages are sized from the viewport height so the whole battle fits on one screen -->
     <div class="field">
-      <BinderGrid :units="theirs" mirrored compact :fx="fx" :pops="pops" label="Opponent" @cell="onCell(1, $event)" />
+      <BinderGrid :units="theirs" mirrored compact :fx="fx" :pops="pops" :selected-cell="selectedCell(1)" label="Opponent" @cell="onCell(1, $event)" />
       <div class="caption" aria-live="polite">{{ caption }}</div>
-      <BinderGrid :units="mine" compact :fx="fx" :pops="pops" label="You" @cell="onCell(0, $event)" />
+      <BinderGrid :units="mine" compact :fx="fx" :pops="pops" :selected-cell="selectedCell(0)" label="You" @cell="onCell(0, $event)" />
     </div>
 
     <CardPopover :anchor="popAnchor" :prefer="popPrefer" @close="selected = null">
@@ -226,7 +228,8 @@ function onCell(side: 0 | 1, cell: number) {
       <div class="headline">{{ outcome === 'win' ? 'Victory' : outcome === 'loss' ? 'Defeat' : 'Draw' }}</div>
       <div class="sub tabular">
         <span v-if="outcome !== 'draw'">Margin {{ Math.abs(battle.record.margin) }}</span>
-        <span :class="delta >= 0 ? 'good' : 'bad'">Rating {{ signed(delta) }} → {{ displayRating(game.profile.pr) }} ({{ rankFor(game.profile.pr).name }})</span>
+        <span v-if="game.run?.unranked" class="muted">Unranked · {{ game.run.unranked.rank }}</span>
+        <span v-else :class="delta >= 0 ? 'good' : 'bad'">Rating {{ signed(delta) }} → {{ displayRating(game.profile.pr) }} ({{ rankFor(game.profile.pr).name }})</span>
         <span v-if="outcome === 'loss'" class="bad">−1 life, {{ game.run?.lives }} left</span>
       </div>
       <button class="primary" @click="game.continueAfterBattle()">Continue</button>

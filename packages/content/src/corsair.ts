@@ -17,7 +17,7 @@ export const CORSAIR: CardDef[] = [
     abilities: [{ trigger: 'onPlay', effect: { kind: 'gainGold', amount: 1 } }],
   },
   {
-    id: 'cs-bosun', name: 'Bosun', tribe: 'corsair', tier: 3, attack: 3, health: 5,
+    id: 'cs-bosun', name: 'First Mate', tribe: 'corsair', tier: 3, attack: 3, health: 5,
     abilities: [{ trigger: 'onReroll', limit: 2, target: { kind: 'randomAlly', tribe: 'corsair' }, effect: { kind: 'buff', attack: 1, health: 1 } }],
   },
   {

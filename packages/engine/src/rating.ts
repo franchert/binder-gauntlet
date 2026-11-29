@@ -188,7 +188,23 @@ export const RANKS = [
   { name: 'Mythic', min: 2000 },
 ] as const
 
+export type RankName = (typeof RANKS)[number]['name']
+
 export const displayRating = (pr: number): number => Math.round(PR_DISPLAY_BASE + pr)
+
+/**
+ * Fixed run scale (PR, offset scale) for an unranked run at `rank`: the middle of the rank's
+ * displayed band. The open-ended ends (Bronze, Mythic) take one band width (150) from their edge.
+ */
+export function rankScale(rank: RankName): number {
+  const i = RANKS.findIndex((r) => r.name === rank)
+  if (i < 0) throw new Error(`Unknown rank ${rank}`)
+  const lo = RANKS[i].min
+  const hi = RANKS[i + 1]?.min ?? null
+  const width = 150
+  const mid = lo === -Infinity ? hi! - width / 2 : hi === null ? lo + width / 2 : (lo + hi) / 2
+  return mid - PR_DISPLAY_BASE
+}
 
 export function rankFor(pr: number): { name: string; next: number | null } {
   const d = displayRating(pr)

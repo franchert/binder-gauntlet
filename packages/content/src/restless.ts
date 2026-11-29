@@ -44,7 +44,7 @@ export const RESTLESS: CardDef[] = [
     abilities: [{ trigger: 'startOfBattle', target: { kind: 'randomAlly', tribe: 'restless', count: 3 }, effect: { kind: 'grantKeyword', keyword: 'rebirth' } }],
   },
   {
-    id: 'rs-harvester', name: 'Harvester', tribe: 'restless', tier: 6, attack: 7, health: 8,
+    id: 'rs-harvester', name: 'Soul Harvester', tribe: 'restless', tier: 6, attack: 7, health: 8,
     abilities: [{ trigger: 'onAllyDeath', effect: { kind: 'buff', attack: 2, health: 2 } }],
   },
 ]

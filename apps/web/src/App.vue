@@ -17,7 +17,15 @@ onMounted(() => void game.init())
   <div class="app">
     <header class="top">
       <button class="ghost brand" @click="game.screen = 'home'">Binder Gauntlet</button>
-      <span v-if="game.ready" class="muted tabular">{{ displayRating(game.profile.pr) }}</span>
+      <div class="top-right">
+        <button v-if="game.ready && game.screen === 'run' && game.run" class="ghost menu" @click="game.screen = 'home'">
+          Main menu
+        </button>
+        <span v-if="game.ready && game.screen === 'run' && game.run?.unranked" class="muted">
+          Unranked · {{ game.run.unranked.rank }}
+        </span>
+        <span v-else-if="game.ready" class="muted tabular">{{ displayRating(game.profile.pr) }}</span>
+      </div>
     </header>
 
     <main>
@@ -51,6 +59,15 @@ onMounted(() => void game.init())
   justify-content: space-between;
   align-items: center;
   margin-bottom: 8px;
+}
+.top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.menu {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.8rem;
 }
 .brand {
   border: none;

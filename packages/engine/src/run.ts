@@ -1,6 +1,7 @@
 // A run: 20 turns, 4 lives (docs/design.md §1). Plain JSON state for persistence.
 
 import { simulateBattle, type BattleResult } from './combat'
+import { rankScale, type RankName } from './rating'
 import { createRng } from './rng'
 import { applyPermanent, cloneBoard, createShop, endTurn, startTurn, type ShopState } from './shop'
 import type { Board, ContentIndex } from './types'
@@ -44,6 +45,11 @@ export interface RunState {
   startedAt: string
   /** player rating (offset scale) when the run started; opponents are drawn on this scale */
   scale: number
+  /**
+   * Set for an unranked run: opponents are drawn at this rank's fixed scale for the whole run and
+   * the player rating never moves. Absent = ranked.
+   */
+  unranked?: { rank: RankName }
   lives: number
   phase: 'shop' | 'battle' | 'over'
   shop: ShopState
@@ -52,7 +58,22 @@ export interface RunState {
   battles: BattleRecord[]
 }
 
-export function createRun(content: ContentIndex, seed: string, scale: number, startedAt = new Date().toISOString()): RunState {
+export interface RunMode {
+  /** unranked run at this rank's fixed scale (`rankScale`); omitted = ranked at `scale` */
+  unranked?: RankName
+}
+
+/**
+ * `scale` is the player's rating for a ranked run. For an unranked run it is ignored: the run is
+ * drawn at `rankScale(mode.unranked)`.
+ */
+export function createRun(
+  content: ContentIndex,
+  seed: string,
+  scale: number,
+  startedAt = new Date().toISOString(),
+  mode: RunMode = {},
+): RunState {
   const shop = createShop(`${seed}:shop`)
   startTurn(shop, content)
   return {
@@ -60,7 +81,8 @@ export function createRun(content: ContentIndex, seed: string, scale: number, st
     contentVersion: content.version,
     seed,
     startedAt,
-    scale,
+    scale: mode.unranked ? rankScale(mode.unranked) : scale,
+    ...(mode.unranked ? { unranked: { rank: mode.unranked } } : {}),
     lives: RUN_LIVES,
     phase: 'shop',
     shop,

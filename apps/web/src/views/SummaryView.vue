@@ -19,17 +19,19 @@ const verdict = computed(() => {
 <template>
   <div class="summary">
     <section class="card">
-      <h2>Run complete</h2>
+      <h2>{{ s.unranked ? `Unranked run complete · ${s.unranked.rank}` : 'Run complete' }}</h2>
       <div class="stats tabular">
         <div><b class="good">{{ s.wins }}</b><span>wins</span></div>
         <div><b class="bad">{{ s.losses }}</b><span>losses</span></div>
         <div><b>{{ s.draws }}</b><span>draws</span></div>
-        <div>
+        <div v-if="s.unranked"><b>{{ s.unranked.rank }}</b><span>difficulty</span></div>
+        <div v-else>
           <b :class="s.ratingDelta >= 0 ? 'good' : 'bad'">{{ signed(s.ratingDelta) }}</b><span>rating</span>
         </div>
       </div>
       <p class="tabular">
-        Rating now <b>{{ displayRating(s.ratingAfter) }}</b> ({{ rankFor(s.ratingAfter).name }}).
+        <template v-if="s.unranked">Unranked: your rating stays <b>{{ displayRating(s.ratingAfter) }}</b>.</template>
+        <template v-else>Rating now <b>{{ displayRating(s.ratingAfter) }}</b> ({{ rankFor(s.ratingAfter).name }}).</template>
         <template v-if="verdict">
           Your boards averaged <b>{{ signed(s.performance!) }}</b> vs par against opposition at
           <b>{{ signed(s.opposition) }}</b> —
@@ -39,11 +41,15 @@ const verdict = computed(() => {
       </p>
     </section>
 
-    <RunChart v-if="s.turns.length" :turns="s.turns" />
+    <RunChart v-if="s.turns.length" :turns="s.turns" :ranked="!s.unranked" />
 
     <div class="actions">
       <button class="ghost" @click="game.screen = 'home'">Home</button>
-      <button class="primary" @click="game.startRun()">New run</button>
+      <button v-if="game.run" class="primary" @click="game.resumeRun()">Continue run</button>
+      <button v-else-if="s.unranked" class="primary" @click="game.startRun(s.unranked.rank)">
+        Again at {{ s.unranked.rank }}
+      </button>
+      <button v-else class="primary" @click="game.startRun()">New ranked run</button>
     </div>
   </div>
 </template>

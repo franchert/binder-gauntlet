@@ -22,6 +22,8 @@
   --t-corsair: #2b8fb0;
   --t-arcanist: #c2477d;
   --t-neutral: #9a8a6a;
+  --atk: #b5651d;
+  --hp: #b8323a;
 
   --radius: 10px;
   --radius-sm: 6px;
@@ -126,6 +128,19 @@ button.danger {
   color: var(--gold);
 }
 .tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* card tier marker (UnitCard, CardDetail): fixed light-gray chip with dark text in both themes */
+.tier-badge {
+  display: inline-block;
+  background: #cfcfcf;
+  color: #1e1e1e;
+  border-radius: 3px;
+  padding: 1px 3px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.02em;
   font-variant-numeric: tabular-nums;
 }
 
