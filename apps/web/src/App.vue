@@ -1,6 +1,5 @@
 <script setup lang="ts">
 import { onMounted } from 'vue'
-import { displayRating } from '@bg/engine'
 import { useGame } from '@/stores/game'
 import BattleView from '@/views/BattleView.vue'
 import HistoryView from '@/views/HistoryView.vue'
@@ -14,20 +13,8 @@ onMounted(() => void game.init())
 </script>
 
 <template>
+  <!-- no app header: home is a full-window scene, and every other screen has its own way back -->
   <div class="app">
-    <header class="top">
-      <button class="ghost brand" @click="game.screen = 'home'">Binder Gauntlet</button>
-      <div class="top-right">
-        <button v-if="game.ready && game.screen === 'run' && game.run" class="ghost menu" @click="game.screen = 'home'">
-          Main menu
-        </button>
-        <span v-if="game.ready && game.screen === 'run' && game.run?.unranked" class="muted">
-          Unranked · {{ game.run.unranked.rank }}
-        </span>
-        <span v-else-if="game.ready" class="muted tabular">{{ displayRating(game.profile.pr) }}</span>
-      </div>
-    </header>
-
     <main>
       <p v-if="game.loadError" class="bad">{{ game.loadError }}</p>
       <p v-else-if="!game.ready" class="muted">Loading…</p>
@@ -53,28 +40,6 @@ onMounted(() => void game.init())
   max-width: 480px;
   margin: 0 auto;
   padding: 8px 16px 16px;
-}
-.top {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 8px;
-}
-.top-right {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-.menu {
-  padding: 0.25rem 0.6rem;
-  font-size: 0.8rem;
-}
-.brand {
-  border: none;
-  padding: 0.3rem 0;
-  font-weight: 800;
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
 }
 .toast {
   position: fixed;

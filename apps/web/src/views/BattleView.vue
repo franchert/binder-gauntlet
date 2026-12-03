@@ -196,6 +196,7 @@ function onCell(side: 0 | 1, cell: number) {
 <template>
   <div class="battle">
     <header class="bar tabular">
+      <button class="menu" aria-label="Main menu" @click="game.screen = 'home'">☰</button>
       <span>Turn <b>{{ battle.record.turn }}</b></span>
       <span class="muted">Opponent {{ signed(oppOffset) }} vs par</span>
       <span class="speed">
@@ -245,16 +246,16 @@ function onCell(side: 0 | 1, cell: number) {
   gap: 8px;
 }
 /* Width chosen so the bar, both compact pages and the result banner fit one screen.
-   Measured: field height ≈ 1.9 × width + 35px; ~90px sits above it (app header + bar) and ~80px
-   below (gap + result banner + bottom padding) → width ≈ (100dvh − 215px) / 1.9,
+   Measured: field height ≈ 1.9 × width + 35px; ~50px sits above it (top padding + bar; there is no
+   app header) and ~80px below (gap + result banner + bottom padding) → width ≈ (100dvh − 175px) / 1.9,
    clamped to 220–340px and never wider than the app. */
 .field {
   align-self: center;
   display: flex;
   flex-direction: column;
   gap: 4px;
-  width: min(100%, clamp(220px, calc((100vh - 215px) / 1.9), 340px));
-  width: min(100%, clamp(220px, calc((100dvh - 215px) / 1.9), 340px));
+  width: min(100%, clamp(220px, calc((100vh - 175px) / 1.9), 340px));
+  width: min(100%, clamp(220px, calc((100dvh - 175px) / 1.9), 340px));
 }
 .bar {
   display: flex;
@@ -271,7 +272,8 @@ function onCell(side: 0 | 1, cell: number) {
   display: flex;
   gap: 4px;
 }
-.speed button {
+.speed button,
+.menu {
   padding: 0.25rem 0.5rem;
   font-size: 0.8rem;
 }

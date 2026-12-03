@@ -215,7 +215,9 @@ const hint = computed(() => {
       />
 
       <aside class="side" aria-label="Turn">
+        <button class="act" @click="game.screen = 'home'">☰ Menu</button>
         <div class="status tabular">
+          <div v-if="game.run!.unranked" class="muted">{{ game.run!.unranked.rank }} · unranked</div>
           <div>Turn <b>{{ shop.turn }}</b><span class="muted">/{{ RUN_TURNS }}</span></div>
           <div class="lives" :title="`${game.run!.lives} lives`">
             {{ '♥'.repeat(game.run!.lives) }}<span class="lost">{{ '♥'.repeat(RUN_LIVES - game.run!.lives) }}</span>

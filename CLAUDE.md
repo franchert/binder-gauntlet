@@ -31,7 +31,11 @@ Full design: `docs/design.md` (rules, rating system, balance system, phases).
 - `tools/balance` — CLIs above. `tribeEval.ts` (committed-bot runs → rated checkpoint boards, gate
   table) runs in worker threads via `pool.ts`; `balance` and `balance:tune` share it.
 - `apps/web` — Vue 3 + Pinia + Vite. `stores/game.ts` is the only stateful layer; views replay
-  engine output. Board rating runs in `lib/rating.worker.ts`. Drag and drop: `lib/dragDrop.ts`
+  engine output. Board rating runs in `lib/rating.worker.ts`. There is no app header: the home screen
+  is a full-window pixel-art scene (`public/art/home/home-{landscape,portrait}.png`, picked by window
+  orientation, scaled to cover) whose objects are the menu and open modals. Hotspot boxes and label
+  anchors are in art pixels in `HomeView.vue` (`ART`), mapped through the cover scale and clamped to
+  the window — re-measure them whenever the art changes. Run screens carry their own ☰ Menu button. Drag and drop: `lib/dragDrop.ts`
   (pointer events; touch = press-and-hold) + `data-cell` / `data-zone` drop targets.
 - PWA: `apps/web/swPlugin.ts` writes `sw.js` at build from the real bundle (cache name = hash of
   files), `public/manifest.webmanifest`, `public/icons/` (PNGs from the SVGs via
