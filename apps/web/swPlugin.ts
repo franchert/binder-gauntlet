@@ -20,7 +20,11 @@ const CACHE = ${JSON.stringify(cache)}
 const PRECACHE = ${JSON.stringify(files, null, 0)}
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)))
+  // cache: 'reload' skips the browser's HTTP cache. GitHub Pages sends max-age=600, so without it an
+  // install right after a deploy could store the previous index.html or art in the new cache.
+  event.waitUntil(
+    caches.open(CACHE).then((cache) => cache.addAll(PRECACHE.map((url) => new Request(url, { cache: 'reload' })))),
+  )
   self.skipWaiting()
 })
 
@@ -33,6 +37,20 @@ self.addEventListener('activate', (event) => {
   )
 })
 
+// Clones before returning (once the page has read the body, clone() throws) and keeps the worker
+// alive until the write finishes. A failed write never affects the response.
+function store(event, key, res) {
+  if (!res.ok) return res
+  const copy = res.clone()
+  event.waitUntil(
+    caches
+      .open(CACHE)
+      .then((c) => c.put(key, copy))
+      .catch(() => {}),
+  )
+  return res
+}
+
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET' || new URL(request.url).origin !== self.location.origin) return
@@ -40,10 +58,7 @@ self.addEventListener('fetch', (event) => {
   if (request.mode === 'navigate') {
     event.respondWith(
       fetch(request)
-        .then((res) => {
-          if (res.ok) caches.open(CACHE).then((c) => c.put('./', res.clone()))
-          return res
-        })
+        .then((res) => store(event, './', res))
         .catch(() => caches.match('./', { cacheName: CACHE, ignoreVary: true }).then((r) => r || caches.match(request))),
     )
     return
@@ -55,10 +70,7 @@ self.addEventListener('fetch', (event) => {
     caches.match(request, { ignoreSearch: true, ignoreVary: true }).then(
       (cached) =>
         cached ||
-        fetch(request).then((res) => {
-          if (res.ok) caches.open(CACHE).then((c) => c.put(request, res.clone()))
-          return res
-        }),
+        fetch(request).then((res) => store(event, request, res)),
     ),
   )
 })

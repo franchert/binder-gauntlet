@@ -37,6 +37,9 @@ Full design: `docs/design.md` (rules, rating system, balance system, phases).
   anchors are in art pixels in `HomeView.vue` (`ART`), mapped through the cover scale and clamped to
   the window — re-measure them whenever the art changes. Run screens carry their own ☰ Menu button. Drag and drop: `lib/dragDrop.ts`
   (pointer events; touch = press-and-hold) + `data-cell` / `data-zone` drop targets.
+- Hosting: `.github/workflows/deploy.yml` typechecks, tests, builds (without bumping) and publishes
+  `apps/web` to GitHub Pages on every push to `main`, at `/binder-gauntlet/`. Keep asset URLs relative.
+  The origin is shared with any other Pages app: prefix every storage name (`bg:` keys, `bg-` caches).
 - PWA: `apps/web/swPlugin.ts` writes `sw.js` at build from the real bundle (cache name = hash of
   files), `public/manifest.webmanifest`, `public/icons/` (PNGs from the SVGs via
   `SHARP=../../../the-runs/node_modules/sharp node scripts/make-icons.cjs` in `apps/web`).

@@ -334,6 +334,10 @@ installability note is "in-incognito", from the throwaway profile), page control
 then offline: reload → start/continue → buy → place → fight (board rating in the worker) → next turn,
 no console errors. Installing on a phone needs HTTPS hosting.
 
+GitHub Pages (2026-12-03): `.github/workflows/deploy.yml` publishes on push to `main`. Pages sends
+`max-age=600`, so the precache fetches with `cache: 'reload'`; otherwise an install right after a deploy
+could keep the previous page or art offline. Cache writes now clone the response before returning it.
+
 Two production-only bugs found on the way (the dev server hid both):
 - The bundle contained **Pinia twice** (app crashed on load) because the `@` alias was an absolute
   path whose drive letter case differed from other imports on Windows. Alias is now `'/src'`.
@@ -550,6 +554,6 @@ A turn-1 matchup table (every buyable Tier 1 unit vs every other, one unit per s
 Info: Bone Pile is the weakest card outlier on ghost boards (−134 vs par, n=270). A 1/1 on late boards is weak unless it has grown. Watch it if Restless drifts low.
 
 ### Remaining / ideas
-- Try drag and drop and installation on a real phone (needs HTTPS hosting: GitHub Pages / Netlify).
+- Try drag and drop and installation on a real phone (on the GitHub Pages site).
 - Sound; richer battle effects (projectiles for Ranged, death particles).
 - More cards per tribe (design targeted ~18; each tribe has 12) — re-run `balance:tune` + gate after.
