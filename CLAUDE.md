@@ -78,6 +78,8 @@ Full design: `docs/design.md` (rules, rating system, balance system, phases).
   `import.meta.url` can differ from other import paths only in drive-letter case (`c:` vs `C:`) on
   Windows; the production bundle then contained Pinia twice and the app crashed on load
   ("reading '_s'"). The dev server hid it — always smoke the production build (`preview`).
+- **Run tests with `npm test`, not `npx vitest`.** Vitest 5 loads itself twice and fails every file
+  ("reading 'config'") from a lowercase `c:` working directory; `scripts/test.mjs` runs it from the real path.
 - Service-worker cache lookups need `ignoreVary: true`: Vite's server sends `Vary: Origin` and module
   scripts are requested with an `Origin` header, so without it every cached script missed offline.
 - **Stopping a background `balance:tune --write` on Windows**: killing the shell task leaves the
